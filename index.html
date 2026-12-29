@@ -14,6 +14,7 @@
 <label>Honorario del mes <input id="honorario" type="number"></label>
 <label>Horas trabajadas <input id="horas" type="number"></label>
 <label>Tarifa mínima por hora <input id="piso" type="number"></label>
+<label>Tarifa objetivo por hora <input id="objetivo" type="number"></label>
 <button onclick="calcular()">Calcular</button>
 <h2 id="resultado"></h2>
 <script>
@@ -22,7 +23,7 @@ function calcular() {
   const salida = document.getElementById("resultado");
   if (leer("horas") <= 0) { salida.textContent = "Escribe las horas"; return; }
   const tarifa = leer("honorario") / leer("horas");
-  const estado = tarifa < leer("piso") ? "Bajo el mínimo" : "Rentable";
+  const estado = tarifa < leer("piso") ? "Bajo el mínimo" : tarifa < leer("objetivo") ? "Zona amarilla" : "Rentable";
   salida.textContent = "$" + Math.round(tarifa).toLocaleString("es-CO") + " por hora: " + estado;
 }
 </script>
