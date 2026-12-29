@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarifa efectiva</title>
+<style>
+  body { font-family: sans-serif; max-width: 400px; margin: 40px auto; padding: 0 16px; }
+  input, button { width: 100%; padding: 10px; margin: 6px 0 14px; box-sizing: border-box; }
+</style>
+</head>
+<body>
+<h1>Tarifa efectiva</h1>
+<label>Honorario del mes <input id="honorario" type="number"></label>
+<label>Horas trabajadas <input id="horas" type="number"></label>
+<label>Tarifa mínima por hora <input id="piso" type="number"></label>
+<button onclick="calcular()">Calcular</button>
+<h2 id="resultado"></h2>
+<script>
+function calcular() {
+  const leer = id => Number(document.getElementById(id).value);
+  const salida = document.getElementById("resultado");
+  if (leer("horas") <= 0) { salida.textContent = "Escribe las horas"; return; }
+  const tarifa = leer("honorario") / leer("horas");
+  const estado = tarifa < leer("piso") ? "Bajo el mínimo" : "Rentable";
+  salida.textContent = "$" + Math.round(tarifa).toLocaleString("es-CO") + " por hora: " + estado;
+}
+</script>
+</body>
+</html>
